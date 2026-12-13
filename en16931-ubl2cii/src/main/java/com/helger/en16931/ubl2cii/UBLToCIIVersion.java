@@ -17,13 +17,8 @@
  */
 package com.helger.en16931.ubl2cii;
 
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-
 import com.helger.annotation.concurrent.Immutable;
-import com.helger.base.rt.NonBlockingProperties;
-import com.helger.base.rt.PropertiesHelper;
-import com.helger.io.resource.ClassPathResource;
+import com.helger.base.version.BuildVersionInfo;
 
 /**
  * Contains application wide constants.
@@ -38,31 +33,12 @@ public final class UBLToCIIVersion
   /** Build timestamp - from properties file */
   public static final String BUILD_TIMESTAMP;
 
-  private static final Logger LOGGER = LoggerFactory.getLogger (UBLToCIIVersion.class);
-
   static
   {
-    String sProjectVersion = null;
-    String sProjectTimestamp = null;
-    final NonBlockingProperties p = PropertiesHelper.loadProperties (ClassPathResource.getInputStream ("ubl2cii-version.properties",
-                                                                                                       UBLToCIIVersion.class.getClassLoader ()));
-    if (p != null)
-    {
-      sProjectVersion = p.get ("version");
-      sProjectTimestamp = p.get ("timestamp");
-    }
-    if (sProjectVersion == null)
-    {
-      sProjectVersion = "undefined";
-      LOGGER.warn ("Failed to load version number");
-    }
-    BUILD_VERSION = sProjectVersion;
-    if (sProjectTimestamp == null)
-    {
-      sProjectTimestamp = "undefined";
-      LOGGER.warn ("Failed to load timestamp");
-    }
-    BUILD_TIMESTAMP = sProjectTimestamp;
+    final BuildVersionInfo aInfo = BuildVersionInfo.readFromClassPath (UBLToCIIVersion.class,
+                                                                       "ubl2cii-version.properties");
+    BUILD_VERSION = aInfo.getVersion ();
+    BUILD_TIMESTAMP = aInfo.getTimestamp ();
   }
 
   private UBLToCIIVersion ()
